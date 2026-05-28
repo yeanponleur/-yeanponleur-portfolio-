@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Developer Portfolio</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Professional backend developer and Linux systems enthusiast portfolio. Fresh graduate with experience at KiloIT and Hoapav. Features custom REST API development, systems administration, and live interactive themes.">
+  <meta name="keywords" content="Backend Developer, Systems Administrator, Linux, DevOps, Node.js, Python, KiloIT, Hoapav, Portfolio">
+  <meta name="author" content="Yeanp">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for modern, sharp visuals -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-terminal">
+  
+  <!-- Background Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- STICKY HEADER -->
+  <header id="main-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <span class="logo-accent">&lt;</span><span id="logo-text">Yeanp</span><span class="logo-accent">.dev /&gt;</span>
+      </a>
+      
+      <nav id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Floating Customizer Toggle -->
+        <button id="customizer-toggle" class="btn btn-icon" title="Open Customizer" aria-label="Open Customizer">
+          <i class="fa-solid fa-sliders"></i>
+          <span class="pulse-indicator"></span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" class="btn btn-icon" title="Toggle Menu" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main>
+    
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-glow" id="hero-badge">Available for Work</div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="text-gradient" id="hero-name">Yeanp</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I build <span id="typing-text"></span><span class="typing-cursor">|</span>
+          </h2>
+          <p class="hero-description" id="hero-bio-short">
+            Fresh graduate specializing in server-side development, REST APIs, and Linux systems administration. Passionate about writing clean, optimized code and managing containerized applications.
+          </p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">
+              View Work <i class="fa-solid fa-arrow-down-long btn-icon-right"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              Let's Talk <i class="fa-regular fa-envelope btn-icon-right"></i>
+            </a>
+          </div>
+          
+          <div class="social-links-container">
+            <span class="social-label">Connect:</span>
+            <div class="social-links">
+              <a href="#" id="link-github" target="_blank" title="GitHub" class="social-icon"><i class="fa-brands fa-github"></i></a>
+              <a href="#" id="link-linkedin" target="_blank" title="LinkedIn" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" id="link-telegram" target="_blank" title="Telegram" class="social-icon"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="avatar-glow-ring">
+            <div class="avatar-container">
+              <!-- Using our generated developer avatar image -->
+              <img id="profile-avatar" src="developer_avatar.png" alt="Developer Avatar" onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98aedd07871?w=400&q=80'">
+            </div>
+            <div class="server-status-node">
+              <span class="status-pulse"></span>
+              <span class="status-text">Server Status: Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & TIMELINE SECTION -->
+    <section id="about" class="about-section scroll-reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Biography</span>
+          <h2 class="section-title">About Me</h2>
+          <div class="title-bar"></div>
+        </div>
+        
+        <div class="about-grid">
+          <div class="about-text-card glass-panel">
+            <div class="terminal-header">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">whoami.sh</span>
+            </div>
+            <div class="terminal-body font-mono">
+              <p class="terminal-prompt">$ cat yeanp_profile.txt</p>
+              <p id="about-bio-long" class="about-paragraph">
+                I am a fresh graduate who has already gained valuable industry experience as a Backend Developer through internships at KiloIT and Hoapav. My expertise lies in designing robust APIs, optimizing database queries, and managing Linux infrastructure. I'm a hands-on Linux enthusiast who spends free time building home lab servers, configuring containerized microservices, and writing Bash scripts to automate routine tasks.
+              </p>
+              <p class="terminal-prompt">$ list --skills-summary</p>
+              <ul class="skills-summary-list">
+                <li><i class="fa-solid fa-code text-gradient-accent"></i> Node.js / Express / Python APIs</li>
+                <li><i class="fa-solid fa-server text-gradient-accent"></i> Linux System Administration & Scripting</li>
+                <li><i class="fa-solid fa-database text-gradient-accent"></i> PostgreSQL / MongoDB Databases</li>
+                <li><i class="fa-solid fa-cubes text-gradient-accent"></i> Docker Containerization</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-container">
+            <h3 class="timeline-header-title"><i class="fa-solid fa-timeline text-gradient-accent"></i> Core Journey</h3>
+            <div class="timeline" id="experience-timeline">
+              <!-- Dynamically populated timeline elements -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills-section scroll-reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Capabilities</span>
+          <h2 class="section-title">Technical Expertise</h2>
+          <div class="title-bar"></div>
+        </div>
+        
+        <div class="skills-grid-container" id="skills-grid">
+          <!-- Dynamically populated Skill categories -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS GALLERY SECTION -->
+    <section id="projects" class="projects-section scroll-reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Portfolio</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="title-bar"></div>
+        </div>
+        
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="backend">Backend API</button>
+          <button class="filter-btn" data-filter="linux">Linux & DevOps</button>
+        </div>
+        
+        <div class="projects-grid" id="projects-grid">
+          <!-- Dynamically populated Project Cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="testimonials-section scroll-reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Endorsements</span>
+          <h2 class="section-title">Recommendations</h2>
+          <div class="title-bar"></div>
+        </div>
+        
+        <div class="testimonials-carousel-wrapper">
+          <div class="testimonials-carousel" id="testimonials-carousel">
+            <!-- Dynamically populated Testimonials -->
+          </div>
+          
+          <div class="carousel-nav">
+            <button id="carousel-prev" class="carousel-btn" aria-label="Previous recommendation"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="carousel-dots" id="carousel-dots"></div>
+            <button id="carousel-next" class="carousel-btn" aria-label="Next recommendation"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section scroll-reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Get In Touch</span>
+          <h2 class="section-title">Contact Me</h2>
+          <div class="title-bar"></div>
+        </div>
+        
+        <div class="contact-grid">
+          <div class="contact-info-card glass-panel">
+            <h3>Let's collaborate on your next server or backend system</h3>
+            <p>
+              I am open to full-time opportunities, freelance projects, and system administration support. Feel free to shoot a message or contact me via my socials!
+            </p>
+            
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+                <div class="contact-text">
+                  <span class="contact-label">Email Me</span>
+                  <a href="" id="contact-email-link" class="contact-value"></a>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="contact-text">
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Phnom Penh, Cambodia</span>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon-box"><i class="fa-brands fa-telegram"></i></div>
+                <div class="contact-text">
+                  <span class="contact-label">Telegram</span>
+                  <a href="" id="contact-telegram-link" target="_blank" class="contact-value">Send Message</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card glass-panel">
+            <form id="contact-form" autocomplete="off">
+              <div class="form-group">
+                <input type="text" id="contact-name" name="name" required placeholder=" ">
+                <label for="contact-name">Your Name</label>
+                <span class="form-border"></span>
+              </div>
+              
+              <div class="form-group">
+                <input type="email" id="contact-email" name="email" required placeholder=" ">
+                <label for="contact-email">Your Email Address</label>
+                <span class="form-border"></span>
+              </div>
+              
+              <div class="form-group">
+                <textarea id="contact-message" name="message" required placeholder=" " rows="5"></textarea>
+                <label for="contact-message">Your Message</label>
+                <span class="form-border"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-icon"><i class="fa-solid fa-paper-plane"></i></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Yeanp</span>. All rights reserved.</p>
+      <p class="footer-subtext">Crafted with modern HTML, CSS, and Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC MODAL FOR PROJECT DETAILS -->
+  <div id="project-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content glass-panel">
+      <button class="modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body-grid">
+        <div class="modal-img-container">
+          <img id="modal-image" src="" alt="Project screenshot">
+        </div>
+        <div class="modal-text-content">
+          <div class="tech-tags" id="modal-tags">
+            <!-- Tech badges populated here -->
+          </div>
+          <h3 id="modal-title" class="modal-title-text">Project Title</h3>
+          <p id="modal-description" class="modal-desc-text">Detailed project description goes here.</p>
+          <div class="modal-actions">
+            <a href="#" id="modal-github-link" target="_blank" class="btn btn-outline btn-sm">
+              <i class="fa-brands fa-github btn-icon-left"></i> Code Repository
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO LIVE CUSTOMIZER DRAWER -->
+  <div id="customizer-drawer" class="customizer-drawer">
+    <div class="customizer-header">
+      <h3><i class="fa-solid fa-sliders"></i> Live Customizer</h3>
+      <button id="customizer-close" class="btn-close-drawer" aria-label="Close Customizer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="customizer-body">
+      <!-- Section 1: Themes -->
+      <div class="customizer-section">
+        <h4 class="customizer-section-title">Color Themes</h4>
+        <div class="theme-presets-grid">
+          <button class="theme-preset-btn active" data-theme="terminal" style="background: linear-gradient(135deg, #0f172a, #020617); border: 2px solid #00f2fe;">
+            <span class="theme-label">Terminal</span>
+            <div class="theme-dots">
+              <span style="background-color: #00f2fe;"></span>
+              <span style="background-color: #c084fc;"></span>
+            </div>
+          </button>
+          <button class="theme-preset-btn" data-theme="emerald" style="background: linear-gradient(135deg, #0b0f17, #06090e); border: 2px solid #10b981;">
+            <span class="theme-label">Emerald</span>
+            <div class="theme-dots">
+              <span style="background-color: #10b981;"></span>
+              <span style="background-color: #14b8a6;"></span>
+            </div>
+          </button>
+          <button class="theme-preset-btn" data-theme="cyberpunk" style="background: linear-gradient(135deg, #050505, #000000); border: 2px solid #ec4899;">
+            <span class="theme-label">Cyberpunk</span>
+            <div class="theme-dots">
+              <span style="background-color: #ec4899;"></span>
+              <span style="background-color: #f97316;"></span>
+            </div>
+          </button>
+          <button class="theme-preset-btn" data-theme="steel" style="background: linear-gradient(135deg, #0f172a, #1e293b); border: 2px solid #60a5fa;">
+            <span class="theme-label">Steel Slate</span>
+            <div class="theme-dots">
+              <span style="background-color: #60a5fa;"></span>
+              <span style="background-color: #94a3b8;"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 2: Edit Info -->
+      <div class="customizer-section">
+        <h4 class="customizer-section-title">Profile Info</h4>
+        
+        <div class="input-field-group">
+          <label for="edit-name">Display Name</label>
+          <input type="text" id="edit-name" class="customizer-input" placeholder="Your Name">
+        </div>
+        
+        <div class="input-field-group">
+          <label for="edit-role">Professional Title</label>
+          <input type="text" id="edit-role" class="customizer-input" placeholder="e.g. Backend Developer">
+        </div>
+        
+        <div class="input-field-group">
+          <label for="edit-bio-short">Hero Short Bio</label>
+          <textarea id="edit-bio-short" class="customizer-textarea" rows="3" placeholder="Brief tagline bio for hero section"></textarea>
+        </div>
+
+        <div class="input-field-group">
+          <label for="edit-bio-long">About Me Paragraph</label>
+          <textarea id="edit-bio-long" class="customizer-textarea" rows="5" placeholder="Detailed biography inside terminal card"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 3: Social & Contact -->
+      <div class="customizer-section">
+        <h4 class="customizer-section-title">Contact & Social Links</h4>
+        
+        <div class="input-field-group">
+          <label for="edit-email">Contact Email</label>
+          <input type="email" id="edit-email" class="customizer-input" placeholder="email@example.com">
+        </div>
+        
+        <div class="input-field-group">
+          <label for="edit-github">GitHub Profile URL</label>
+          <input type="url" id="edit-github" class="customizer-input" placeholder="https://github.com/...">
+        </div>
+        
+        <div class="input-field-group">
+          <label for="edit-linkedin">LinkedIn Profile URL</label>
+          <input type="url" id="edit-linkedin" class="customizer-input" placeholder="https://linkedin.com/in/...">
+        </div>
+
+        <div class="input-field-group">
+          <label for="edit-telegram">Telegram Username URL</label>
+          <input type="url" id="edit-telegram" class="customizer-input" placeholder="https://t.me/...">
+        </div>
+      </div>
+    </div>
+    
+    <div class="customizer-footer">
+      <button id="btn-reset-data" class="btn btn-outline btn-block btn-sm" style="margin-bottom: 8px;">
+        <i class="fa-solid fa-arrow-rotate-left btn-icon-left"></i> Reset Defaults
+      </button>
+      <button id="btn-export" class="btn btn-primary btn-block">
+        <i class="fa-solid fa-download btn-icon-left"></i> Export Portfolio (HTML)
+      </button>
+      <p class="customizer-help">Clicking Export will generate and download an optimized `index.html` with your custom text and theme color pre-configured.</p>
+    </div>
+  </div>
+
+  <!-- Fallback Embedded Data Config for script.js to read -->
+  <script id="portfolio-data-fallback" type="application/json">
+    {
+      "name": "Yeanp",
+      "role": "Backend & Linux Engineer",
+      "email": "yeanp.dev@gmail.com",
+      "github": "https://github.com/yeanp",
+      "linkedin": "https://linkedin.com/in/yeanp",
+      "telegram": "https://t.me/yeanp",
+      "bioShort": "Fresh graduate specializing in server-side development, REST APIs, and Linux systems administration. Passionate about writing clean, optimized code and managing containerized applications.",
+      "bioLong": "I am a fresh graduate who has already gained valuable industry experience as a Backend Developer through internships at KiloIT and Hoapav. My expertise lies in designing robust APIs, optimizing database queries, and managing Linux infrastructure. I'm a hands-on Linux enthusiast who spends free time building home lab servers, configuring containerized microservices, and writing Bash scripts to automate routine tasks.",
+      "education": [
+        {
+          "degree": "Bachelor of Science in Information Technology",
+          "school": "National University of Management",
+          "year": "2022 - 2026",
+          "description": "Focused on Software Engineering, Database Management Systems, and Network Administration."
+        }
+      ],
+      "experience": [
+        {
+          "role": "Backend Developer Intern",
+          "company": "Hoapav",
+          "period": "Nov 2025 - Present",
+          "desc": "Designed and implemented microservices using Node.js and Python. Integrated RESTful APIs with MongoDB and Redis. Enhanced response times by 30% via caching."
+        },
+        {
+          "role": "Backend Developer Intern",
+          "company": "KiloIT",
+          "period": "May 2025 - Oct 2025",
+          "desc": "Collaborated on building enterprise-level REST APIs using Express.js and PostgreSQL. Wrote database migrations, optimized query execution times, and set up automated tests."
+        },
+        {
+          "role": "Linux System Administrator (Lab Project)",
+          "company": "Personal Home Lab",
+          "period": "2024 - Present",
+          "desc": "Self-hosted multiple services (Nginx, Docker, database systems) on a custom Linux server. Gained deep knowledge of various distributions (Arch, Debian, Alpine) and bash shell scripting."
+        }
+      ],
+      "skills": {
+        "backend": [
+          {"name": "Node.js & Express", "level": 90},
+          {"name": "Python & Django/FastAPI", "level": 80},
+          {"name": "RESTful API Design", "level": 88},
+          {"name": "PostgreSQL & MongoDB", "level": 85}
+        ],
+        "devops": [
+          {"name": "Linux Administration", "level": 92},
+          {"name": "Docker & Containerization", "level": 85},
+          {"name": "Nginx & Reverse Proxy", "level": 82},
+          {"name": "Bash Scripting", "level": 88}
+        ],
+        "tools": [
+          {"name": "Git & Version Control", "level": 90},
+          {"name": "Postman", "level": 92},
+          {"name": "NPM & Yarn", "level": 85},
+          {"name": "GitHub Actions (CI/CD)", "level": 75}
+        ]
+      },
+      "projects": [
+        {
+          "title": "Distributed API Gateway",
+          "cat": "backend",
+          "tech": ["Node.js", "Express", "Redis", "Docker"],
+          "desc": "A robust API Gateway featuring rate limiting, dynamic routing, load balancing, and authentication. Optimized with Redis for high-speed token bucket rate limiting.",
+          "github": "https://github.com/yeanp/api-gateway",
+          "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=80"
+        },
+        {
+          "title": "Automated Linux Lab Architect",
+          "cat": "linux",
+          "tech": ["Bash", "Docker", "Nginx", "Linux CLI"],
+          "desc": "A suite of Ansible-like Bash playbooks to automatically spin up a secure home lab environment, configuring Docker containers, SSL certificates via Let's Encrypt, and Nginx reverse proxies on Debian/Arch servers.",
+          "github": "https://github.com/yeanp/linux-lab-architect",
+          "image": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=600&auto=format&fit=crop&q=80"
+        },
+        {
+          "title": "Real-time Monitoring Dashboard Backend",
+          "cat": "backend",
+          "tech": ["Python", "FastAPI", "WebSockets", "InfluxDB"],
+          "desc": "High-performance backend utilizing WebSockets to stream system metrics (CPU, RAM, Disk, Network) from remote Linux nodes to a web frontend, storing historical data in InfluxDB.",
+          "github": "https://github.com/yeanp/metrics-streamer",
+          "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80"
+        },
+        {
+          "title": "Secure E-Commerce API Suite",
+          "cat": "backend",
+          "tech": ["Node.js", "TypeScript", "PostgreSQL", "JWT"],
+          "desc": "Enterprise-grade backend API utilizing TypeScript and PostgreSQL. Features complete user authorization (RBAC), secure payment integrations, order dispatch events, and full API documentation.",
+          "github": "https://github.com/yeanp/ecommerce-api",
+          "image": "https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=600&auto=format&fit=crop&q=80"
+        }
+      ],
+      "testimonials": [
+        {
+          "quote": "Yeanp proved to be an exceptionally talented intern. Their ability to quickly grasp complex backend logic and deliver clean, well-tested APIs was impressive during their time at Hoapav.",
+          "author": "Lead Engineer",
+          "company": "Hoapav"
+        },
+        {
+          "quote": "At KiloIT, Yeanp demonstrated a deep interest in backend engineering and systems infrastructure. They optimized our database search queries, reducing response latency significantly.",
+          "author": "Senior Backend Developer",
+          "company": "KiloIT"
+        }
+      ],
+      "activeTheme": "terminal"
+    }
+  </script>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
